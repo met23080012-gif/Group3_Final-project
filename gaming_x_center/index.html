@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAMING X - Chuỗi Cyber Game Hàng Đầu Hà Nội | Đặt Máy & Gọi Món Realtime</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Hệ thống quản lý dịch vụ Gaming X Center Hà Nội. Đặt trước máy 540Hz, theo dõi tiến độ nấu ăn bếp tầng 4 kiểu BE, gửi phản hồi kèm ảnh bằng chứng thực tế & quản lý doanh thu kế toán.">
+  <meta name="keywords" content="Gaming X, Gaming X Nguyen Trai, Gaming X Cau Giay, Cyber Game Ha Noi, Dat may 540Hz, Food delivery tracking">
+
+  <!-- Google Fonts & Tailwind CDN & Lucide Icons & Chart.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Zero-Lag Cyber CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#070a11] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+
+  <!-- MAIN TOP NAVBAR -->
+  <header class="navbar">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Official Gaming X Logo & Branch Picker -->
+      <div class="flex items-center gap-4">
+        <a href="#" class="brand-logo-container group" onclick="switchTab('seats')">
+          <!-- Large Prominent Seamless Blended Gaming X Logo -->
+          <img src="logo.jpg" alt="GAMING X Official Logo" class="brand-logo-img">
+          <span class="brand-badge bg-cyan-500/10 text-cyan-400 border-cyan-500/30 hidden lg:inline-block">CYBER GAME HÀ NỘI</span>
+        </a>
+
+        <!-- Branch Selector Dropdown -->
+        <div class="hidden sm:flex items-center gap-1 bg-slate-900/90 border border-cyan-500/30 rounded-lg px-2.5 py-1.5">
+          <i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i>
+          <select id="navbar-branch-select" onchange="handleBranchChange(this.value)" class="fast-input bg-transparent text-xs text-slate-200 font-semibold focus:outline-none cursor-pointer">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav id="navbar-tabs-area" class="flex items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-800">
+        <!-- Rendered by JS -->
+      </nav>
+
+      <!-- User Profile & Action Area -->
+      <div id="navbar-user-area" class="flex items-center gap-3">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 flex-1" id="main-content-area">
+    <!-- Tab contents rendered here -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800 bg-[#05070d] py-8 text-xs text-slate-400 mt-12">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <img src="logo.jpg" alt="Gaming X Logo Footer" class="h-12 w-auto object-contain mix-blend-lighten filter drop-shadow(0 0 10px rgba(0, 243, 255, 0.4))">
+        </div>
+        <p class="text-[11px] text-slate-400">
+          Chuỗi Cyber Game cao cấp với dàn máy 540Hz, phòng Streamer tiêu chuẩn Esport, phục vụ đồ ăn tận máy 24/7.
+        </p>
+      </div>
+
+      <div class="space-y-1">
+        <div class="font-bold text-slate-200 mb-2">📍 NGUYỄN TRÃI & CẦU GIẤY</div>
+        <div class="text-[11px] text-slate-400">• Gaming X Nguyễn Trãi: Tầng 3, 424 Nguyễn Trãi, Thanh Xuân</div>
+        <div class="text-[11px] text-slate-400">• Gaming X Nguyễn Ngọc Vũ: 123 Nguyễn Ngọc Vũ, Cầu Giấy</div>
+      </div>
+
+      <div class="space-y-1">
+        <div class="font-bold text-slate-200 mb-2">📍 THÁI THỊNH & CỔ NHUẾ</div>
+        <div class="text-[11px] text-slate-400">• Gaming X Thái Thịnh: 90 Thái Thịnh, Đống Đa</div>
+        <div class="text-[11px] text-slate-400">• Gaming X Cổ Nhuế: 521 Cổ Nhuế, Bắc Từ Liêm</div>
+      </div>
+
+      <div class="space-y-2 text-right">
+        <div class="font-mono text-cyan-400 font-bold">HOTLINE: 0988.123.456</div>
+        <div class="text-[10px] text-slate-500">© 2026 Gaming X Center. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Data & Logic Scripts -->
+  <script src="food-data.js"></script>
+  <script src="seat-map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

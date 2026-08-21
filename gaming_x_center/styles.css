@@ -1,0 +1,577 @@
+/* Gaming X Center - Cyber Lounge Theme & Zero-Lag Typing Performance Engine */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --bg-dark: #070a11;
+  --bg-card: rgba(16, 22, 36, 0.85);
+  --bg-card-hover: rgba(24, 33, 52, 0.9);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-neon-cyan: rgba(0, 243, 255, 0.35);
+  --border-neon-purple: rgba(168, 85, 247, 0.35);
+  
+  --cyan-accent: #00f3ff;
+  --cyan-glow: 0 0 15px rgba(0, 243, 255, 0.4);
+  --purple-accent: #a855f7;
+  --purple-glow: 0 0 15px rgba(168, 85, 247, 0.4);
+  --pink-accent: #ff2a85;
+  --green-accent: #00ff87;
+  --amber-accent: #ffb800;
+  --red-accent: #ff3366;
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(0, 243, 255, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.06) 0%, transparent 45%),
+    linear-gradient(to bottom, rgba(7, 10, 17, 0.98), var(--bg-dark));
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Zero Typing Delay Input Optimization */
+.fast-input, input, select, textarea {
+  contain: style layout paint;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease !important;
+}
+
+.fast-input:focus, input:focus, select:focus, textarea:focus {
+  border-color: var(--cyan-accent) !important;
+  outline: none !important;
+}
+
+/* Header & Top Bar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7, 10, 17, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-neon-cyan);
+  padding: 0.75rem 1.5rem;
+}
+
+/* Prominent Glowing Brand Logo */
+.brand-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-logo-img {
+  height: 52px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  filter: drop-shadow(0 0 12px rgba(0, 243, 255, 0.5)) brightness(1.15);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.brand-logo-img:hover {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 18px rgba(0, 243, 255, 0.8)) brightness(1.25);
+}
+
+.brand-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  background: rgba(0, 243, 255, 0.1);
+  color: var(--cyan-accent);
+  border: 1px solid var(--border-neon-cyan);
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+/* User Account Pill */
+.user-profile-pill {
+  background: rgba(16, 22, 36, 0.95);
+  border: 1px solid var(--border-neon-cyan);
+  border-radius: 30px;
+  padding: 4px 12px 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan-accent), var(--purple-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #070a11;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+/* Nav Tabs */
+.nav-tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.nav-tab-btn:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-tab-btn.active {
+  color: var(--cyan-accent);
+  background: rgba(0, 243, 255, 0.12);
+  border: 1px solid var(--border-neon-cyan);
+}
+
+/* Timeline BE-Style Order Tracker */
+.be-tracker-card {
+  background: rgba(16, 22, 36, 0.95);
+  border: 1px solid var(--border-neon-cyan);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.be-steps-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin: 2rem 0;
+}
+
+.be-steps-line {
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  right: 5%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.be-steps-progress {
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--cyan-accent), var(--green-accent));
+  transform: translateY(-50%);
+  z-index: 2;
+  transition: width 0.3s ease;
+}
+
+.be-step-item {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.be-step-node {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0d1322;
+  border: 2px solid var(--text-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.be-step-item.completed .be-step-node {
+  background: rgba(0, 255, 135, 0.15);
+  border-color: var(--green-accent);
+  color: var(--green-accent);
+}
+
+.be-step-item.active .be-step-node {
+  background: rgba(0, 243, 255, 0.2);
+  border-color: var(--cyan-accent);
+  color: var(--cyan-accent);
+  box-shadow: 0 0 15px var(--cyan-accent);
+}
+
+.be-step-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 95px;
+}
+
+.be-step-item.active .be-step-label {
+  color: var(--cyan-accent);
+  font-weight: 700;
+}
+
+.be-step-item.completed .be-step-label {
+  color: var(--green-accent);
+}
+
+/* Cooking Cooldown Timer Styling */
+.cooldown-timer-box {
+  background: rgba(255, 184, 0, 0.1);
+  border: 1px solid var(--amber-accent);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cooldown-time-display {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--amber-accent);
+  letter-spacing: 1px;
+}
+
+/* PC Seat Grid Styling */
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+  gap: 12px;
+  padding: 1rem;
+}
+
+.seat-card {
+  aspect-ratio: 1;
+  background: rgba(16, 22, 36, 0.85);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.seat-card:hover {
+  transform: translateY(-2px);
+  z-index: 10;
+}
+
+.seat-card.available { border-color: rgba(0, 255, 135, 0.4); }
+.seat-card.available .seat-icon { color: var(--green-accent); }
+.seat-card.occupied { border-color: rgba(255, 42, 133, 0.4); background: rgba(255, 42, 133, 0.08); }
+.seat-card.occupied .seat-icon { color: var(--pink-accent); }
+.seat-card.reserved { border-color: rgba(255, 184, 0, 0.4); background: rgba(255, 184, 0, 0.08); }
+.seat-card.reserved .seat-icon { color: var(--amber-accent); }
+
+.seat-id {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.seat-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+.seat-card.available .seat-status-dot { background: var(--green-accent); }
+.seat-card.occupied .seat-status-dot { background: var(--pink-accent); }
+.seat-card.reserved .seat-status-dot { background: var(--amber-accent); }
+
+/* Food Menu Item Card */
+.food-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.food-card:hover {
+  border-color: var(--border-neon-cyan);
+  transform: translateY(-3px);
+}
+
+.food-img-container {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+}
+
+.food-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.food-badge-popular {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: linear-gradient(135deg, #ff0055, #ff5500);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.food-cook-time {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(7, 10, 17, 0.85);
+  color: var(--cyan-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Solid Non-Blur High Speed Modal Content */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(5, 7, 12, 0.85);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: #0b101d;
+  border: 1px solid var(--border-neon-cyan);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  isolation: isolate;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-pop-in {
+  animation: popIn 0.15s ease forwards;
+}
+
+/* Buttons */
+.btn-cyber {
+  background: linear-gradient(135deg, var(--cyan-accent), #00aaff);
+  color: #070a11;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.btn-cyber:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #33f6ff, #1ab2ff);
+}
+
+.btn-cyber-outline {
+  background: transparent;
+  color: var(--cyan-accent);
+  border: 1px solid var(--border-neon-cyan);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background 0.15s ease;
+}
+
+.btn-cyber-outline:hover {
+  background: rgba(0, 243, 255, 0.1);
+}
+
+/* Tag Pills */
+.tag-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.tag-pill.selected {
+  background: rgba(0, 243, 255, 0.15);
+  border-color: var(--cyan-accent);
+  color: var(--cyan-accent);
+}
+
+/* Accounting Table Styling */
+.sheet-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass);
+}
+
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.sheet-table th {
+  background: rgba(10, 15, 26, 0.95);
+  color: var(--cyan-accent);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-neon-cyan);
+}
+
+.sheet-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.sheet-table tr:hover {
+  background: rgba(0, 243, 255, 0.04);
+}
+
+/* Zero-Flicker Animations */
+.animate-fade-in {
+  opacity: 1;
+}
+
+.bg-neon-green { background: var(--green-accent); color: #070a11; }
+.bg-neon-cyan { background: var(--cyan-accent); color: #070a11; }
+.bg-neon-amber { background: var(--amber-accent); color: #070a11; }
+.bg-neon-purple { background: var(--purple-accent); color: #ffffff; }
+
+@media (max-width: 768px) {
+  .be-steps-container {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  .nav-tab-btn {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.8rem;
+  }
+  .brand-logo-img {
+    height: 38px;
+  }
+}
